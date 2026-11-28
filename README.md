@@ -13,7 +13,12 @@ Versione corrente: 2.7.0-ultimate
 - **Saghe**: raggruppamento dei titoli per saga, con ordine personalizzabile.
 - **Statistiche**: riepilogo annuale, mappa di attività, Titan Arena (classifica a sfide), Hall of Fame dei personaggi inseriti a mano con classifica generale e una per ogni valore, voto medio per genere e per piattaforma.
 - **Trofei**: obiettivi sbloccabili in base a quanto hai visto e letto.
-- **AI locale**: consigli personalizzati calcolati nel browser sulla base dei tuoi voti e generi, senza API esterne.
+- **AI locale**: analisi dei gusti eseguita interamente nel browser, senza API esterne. Studia voti, generi, piattaforme, formati e durate per:
+  - consigliare cosa guardare, con compatibilità stimata e motivazione, e permettere di nascondere i titoli non interessanti;
+  - rispondere a domande in linguaggio naturale, per esempio "film breve fantasy su Netflix" o "ho 90 minuti";
+  - suggerire cosa rivedere e cosa riprendere;
+  - trovare i titoli simili a uno scelto, con collegamento ai consigli TMDB;
+  - mostrare il profilo di gusto con osservazioni sulle tue abitudini e l'indicazione delle schede da completare.
 - **Controlla**: ricerca di duplicati, titoli simili, segnaposto, refusi, generi non coerenti e schede incomplete, con compilazione automatica dei dati mancanti da TMDB.
 - **Progetti**: bacheca di attività in colonne (da fare, in corso, completato).
 - **Codice**: appunti e pagine di testo, con importazione da file Word.
