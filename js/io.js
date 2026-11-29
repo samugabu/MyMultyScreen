@@ -1,0 +1,14 @@
+const ty={n:"REAL",r:"REAL",b:"INTEGER"};
+const sql=()=>names.map(n=>{const F=T[n].F,q=v=>v==null?"NULL":typeof v=="boolean"?+v:typeof v=="number"?v:"'"+String(v).replace(/'/g,"''")+"'";return `CREATE TABLE ${n} (id INTEGER PRIMARY KEY, ${F.map(f=>f[0]+" "+(ty[f[2]]||"TEXT")).join(", ")});\n`+D[n].map(x=>`INSERT INTO ${n} (id, ${F.map(f=>f[0]).join(", ")}) VALUES (${[x.id,...F.map(f=>x[f[0]])].map(q).join(", ")});`).join("\n")}).join("\n\n");
+const xl=()=>{const wb=XLSX.utils.book_new();names.forEach(n=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D[n].map(x=>{let y=x;if(Array.isArray(y.episodi_stagioni))y={...y,episodi_stagioni:y.episodi_stagioni.join(",")};if(Array.isArray(y.letture))y={...y,letture:y.letture.map(l=>l.d+":"+l.p).join(";")};return y}),{header:["id",...T[n].F.map(f=>f[0])]}),n));return XLSX.write(wb,{type:"array",bookType:"xlsx"})};
+async function out(fn,mk){let data;try{data=await mk()}catch(x){toast("Impossibile creare il file: controlla la connessione e ricarica");return}
+let d=null;try{d=window.claude?await claude.use("downloads"):null}catch(x){d=null}
+if(d){const sv=async n=>{await d.save({filename:n,data});toast("File pronto: "+n);markBackup()};
+try{await sv(fn)}catch(x){const c=x&&x.code;if(c=="declined")toast("Salvataggio annullato");else if(c=="rejected_extension"&&/\.(sql|ics)$/.test(fn)){try{await sv(fn+".txt");toast("Salvato come "+fn+".txt: togli .txt dal nome del file")}catch(y){toast("Esportazione non riuscita")}}else toast(c=="rate_limited"?"Attendi un attimo e riprova":"Esportazione non riuscita ("+c+")")}return}
+const u=URL.createObjectURL(new Blob([data]));const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);markBackup();toast("Download avviato: "+fn)}
+function okTables(data){const ok={};names.forEach(n=>{if(Array.isArray(data[n])){const r=data[n].filter(x=>x&&x[T[n].t]);r.forEach(x=>{if(x.episodi_stagioni!=null&&!Array.isArray(x.episodi_stagioni))x.episodi_stagioni=String(x.episodi_stagioni).split(",").map(v=>+v||0)});if(r.length)ok[n]=r}});EXTRA.forEach(k=>{if(Array.isArray(data[k]))ok[k]=data[k]});return ok}
+async function imp(f){try{let data,meta=null;
+if(/\.json$/i.test(f.name)){meta=unpackBackup(JSON.parse(await f.text()));data=meta.tabelle}
+else{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});data={};names.forEach(n=>{if(wb.Sheets[n])data[n]=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:null})})}
+const ok=okTables(data);if(!Object.keys(ok).length)throw 0;previewImport(ok,meta)}
+catch(x){toast(x&&x.code=="newer"?"Questo backup è stato creato da una versione più recente dell’app.":typeof XLSX=="undefined"&&!/\.json$/i.test(f.name)?"Libreria Excel non caricata: controlla la connessione":"File non valido: serve un backup JSON o Excel esportato da qui")}}

@@ -1,0 +1,18 @@
+{
+  "name": "mymultyscreen",
+  "version": "2.7.0",
+  "description": "Catalogo personale di serie TV, film, animazioni, LEGO e libri che funziona interamente nel browser",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build:single": "node scripts/build-single.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^25.0.0"
+  }
+}
