@@ -22,6 +22,7 @@ Versione corrente: 2.7.0-ultimate
   - mostrare il profilo di gusto con osservazioni sulle tue abitudini e l'indicazione delle schede da completare.
 - **Controlla**: ricerca di duplicati, titoli simili, segnaposto, refusi, generi non coerenti e schede incomplete.
 - **Compila automaticamente** (in Controlla): completa i dati mancanti con TMDB per film e serie, Open Library per i libri e Rebrickable per i LEGO. Compila solo i campi vuoti, traduce i generi nel vocabolario dell'app, ricava la piattaforma dai servizi di streaming disponibili in Italia, può lavorare solo sui titoli da guardare o leggere, chiede conferma nei casi ambigui e permette di annullare tutte le modifiche.
+- **Date di visione mancanti** (in Controlla): per film e animazioni già visti senza data, assegna una data casuale tra il 1 gennaio 2020 e oggi. Non tocca le date già inserite e si può annullare.
 - **Progetti**: bacheca di attività in colonne (da fare, in corso, completato).
 - **Codice**: appunti e pagine di testo, con importazione da file Word.
 - **Sistema & backup**: stato dell'archiviazione e gestione dei backup.
